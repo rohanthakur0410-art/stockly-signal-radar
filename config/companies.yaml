@@ -1,0 +1,35 @@
+# Seed registry of manufacturers with public ATS boards (Greenhouse / Lever / Ashby).
+# Add a company by adding a row. naics and hq_state are used for the ICP filter. employees is optional: leave it out if unknown.
+companies:
+  - {name: "Lucid Motors", greenhouse: lucidmotors, hq_state: CA, naics: "336111", domain: lucidmotors.com}
+  - {name: "Relativity Space", greenhouse: relativity, hq_state: CA, naics: "336414", domain: relativityspace.com}
+  - {name: "Formlabs", greenhouse: formlabs, hq_state: MA, naics: "333249", domain: formlabs.com}
+  - {name: "Astranis", greenhouse: astranis, hq_state: CA, naics: "336414", domain: astranis.com}
+  - {name: "Rocket Lab", greenhouse: rocketlab, hq_state: CA, naics: "336414", domain: rocketlabusa.com}
+  - {name: "Apptronik", greenhouse: apptronik, hq_state: TX, naics: "333249", domain: apptronik.com}
+  - {name: "Figure AI", greenhouse: figureai, hq_state: CA, naics: "333249", domain: figure.ai}
+  - {name: "Agility Robotics", greenhouse: agilityrobotics, hq_state: OR, naics: "333249", domain: agilityrobotics.com}
+  - {name: "Firehawk Aerospace", greenhouse: ursamajor, hq_state: CA, naics: "336415", domain: ursamajor.com}
+  - {name: "Epirus", greenhouse: epirus, hq_state: CA, naics: "334511", domain: epirusinc.com}
+  - {name: "Solid Power", greenhouse: solidpower, hq_state: CO, naics: "335911", domain: solidpowerbattery.com}
+  - {name: "Group14 Technologies", greenhouse: group14, hq_state: WA, naics: "325180", domain: group14.technology}
+  - {name: "Hyliion", greenhouse: hyliion, hq_state: TX, naics: "336390", domain: hyliion.com}
+  - {name: "Divergent Technologies", greenhouse: divergent, hq_state: CA, naics: "336390", domain: divergent3d.com}
+  - {name: "Fictiv", greenhouse: fictiv, hq_state: CA, naics: "332710", domain: fictiv.com}
+  - {name: "Xometry", greenhouse: xometry, hq_state: MD, naics: "332710", domain: xometry.com}
+  - {name: "Path Robotics", greenhouse: pathrobotics, hq_state: OH, naics: "333992", domain: path-robotics.com}
+  - {name: "Redwood Materials", greenhouse: redwoodmaterials, hq_state: NV, naics: "331492", domain: redwoodmaterials.com}
+  - {name: "ChargePoint", greenhouse: chargepoint, hq_state: CA, naics: "335999", domain: chargepoint.com}
+  - {name: "Peloton", greenhouse: peloton, hq_state: NY, naics: "339920", domain: onepeloton.com}
+  - {name: "Vast", greenhouse: vast, hq_state: CA, naics: "336414", domain: vastspace.com}
+  - {name: "Aeva", lever: aeva, hq_state: CA, naics: "334511", domain: aeva.com}
+  - {name: "Bright Machines", lever: brightmachines, hq_state: CA, naics: "333248", domain: brightmachines.com}
+  - {name: "Hermeus", lever: hermeus, hq_state: GA, naics: "336411", domain: hermeus.com}
+  - {name: "Proto Labs", lever: protolabs, hq_state: MN, naics: "332710", domain: protolabs.com}
+  - {name: "Sila Nanotechnologies", lever: sila, hq_state: WA, naics: "325180", domain: silanano.com}
+  - {name: "Velo3D", lever: velo3d, hq_state: CA, naics: "333249", domain: velo3d.com}
+  - {name: "Form Energy", ashby: formenergy, hq_state: MA, naics: "335911", domain: formenergy.com}
+  - {name: "Ouster", ashby: ouster, hq_state: CA, naics: "334511", domain: ouster.com}
+  - {name: "Saronic", ashby: saronic, hq_state: TX, naics: "336611", domain: saronic.com}
+  - {name: "Skydio", ashby: skydio, hq_state: CA, naics: "336411", domain: skydio.com}
+  - {name: "Standard Bots", ashby: standardbots, hq_state: NY, naics: "333248", domain: standardbots.com}
