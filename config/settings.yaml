@@ -1,0 +1,30 @@
+icp:
+  naics_prefixes: ["31", "32", "33"]   # manufacturing
+  sic_ranges: [[2000, 3999]]            # SIC equivalent, used for SEC filers
+  sic_exclude: [[2833, 2836]]           # pharma/biotech: manufacturing by SIC but not a Stockly fit by default
+  countries: ["US"]
+  employees_min: 50
+  employees_max: 5000
+  keep_unknown_size: true               # size is often unknown in public sources; flag it instead of dropping
+strength_weights: {very_high: 5, high: 4, medium_high: 3, conditional: 1, low: 0.5}
+scoring:
+  recency_half_life_days: 180
+  recency_floor: 0.3
+  breadth_decay: [1.0, 0.7, 0.5, 0.35, 0.25]   # 2nd, 3rd... distinct signals count less than the first
+  source_diversity_bonus: 0.25                  # extra per additional source type confirming the same signal
+  hot_min_score: 6.0
+  warm_min_score: 3.0
+  hot_needs_strong_signal_confidence: 0.6       # a Very high/High signal at this confidence or better
+pattern_rules:
+  planner_title_regex: '(material|supply|production|demand|inventory)\s+planner|planner/?\s*(scheduler|buyer)|master scheduler|supply planning'
+  planner_min_open_roles: 3
+  planner_repost_days: 90
+staffing_name_regex: '(staffing|recruit|talent|workforce|manpower|randstad|adecco|kelly services|robert half|aerotek|teksystems|insight global|jobot|hays|kforce|apex systems|express employment|labor ready|volt )'
+sec_user_agent: "SignalRadar research signalradar.dev@example.com"   # SEC requires a contact; override with SEC_CONTACT env
+llm:
+  # Optional. Any OpenAI-compatible endpoint. Set LLM_API_KEY (and LLM_BASE_URL / LLM_MODEL) to enable.
+  enabled_if_env: LLM_API_KEY
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+  model: "gemini-2.0-flash"
+  usd_per_1m_input: 0.10
+  usd_per_1m_output: 0.40
