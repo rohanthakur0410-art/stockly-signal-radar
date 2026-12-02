@@ -1,0 +1,272 @@
+# Stockly buying signals. Edit this file to add or change a signal. No code change needed.
+# strength: very_high | high | medium_high | conditional | low
+# direct: regexes for a stated signal (keyword pass). indirect: regexes for work that implies the signal.
+# exclude: regex; a sentence matching it is skipped for this signal. edgar_queries: SEC full-text queries. modules: Stockly modules.
+signals:
+- id: material_shortages_disrupt_production
+  name: Material shortages disrupt production
+  strength: very_high
+  modules:
+  - Shortage Alerts
+  - Dashboard
+  persona: VP Supply Chain
+  angle: Saw {company} calls out material shortages hitting production. Stockly flags the parts that will run short before the line stops.
+  direct:
+  - material shortages?\b[^.]{0,80}\b(production|line|manufactur|schedule)
+  - (production|line)\s+(down|stoppages?|disruptions?)[^.]{0,60}(shortage|short parts)
+  - shortages? of (raw )?materials?[^.]{0,80}(production|disrupt|delay)
+  - parts shortages?[^.]{0,60}(production|disrupt|line)
+  - \b(raw material|component|parts?|materials?|supply) shortages?\b[^.]{0,100}(affect|impact|interrupt|disrupt|delay|reduce|adversely)
+  - \b(raw material|component) shortages?\b
+  indirect:
+  - keep(ing)? (the )?(line|lines|production) running[^.]{0,80}(short|material|supplier|parts)
+  - avoid(ing)? (line|production) (down|stoppages?)
+  - (lead[- ]time issues|part availability|shortages?)[^.]{0,80}(before they|disrupt)[^.]{0,40}(production|build|line|program)
+  - unable to (acquire|obtain|secure) (sufficient|adequate) (quantities|supply|materials)
+  edgar_queries:
+  - '"material shortages" "production" "delays"'
+  - '"component shortages" "disrupt" "production"'
+- id: excess_and_shortage_coexist
+  name: Excess inventory and shortages coexist
+  strength: very_high
+  modules:
+  - Inventory Optimization
+  - Dashboard
+  persona: VP Supply Chain
+  angle: Saw {company} dealing with excess stock and shortages at the same time. Stockly rebalances inventory so you stop carrying the wrong parts.
+  direct:
+  - excess (and|or) (obsolete|shortage)[^.]{0,80}shortage
+  - excess inventory[^.]{0,80}(and|while|yet)[^.]{0,40}shortage
+  - shortages?[^.]{0,80}(and|while|yet)[^.]{0,40}excess inventory
+  - shortages?[^.]{0,60}\b(and|or)\b[^.]{0,20}excess (inventor|stock)
+  indirect:
+  - right (parts|material|inventory) (in the )?right (place|quantity)
+  - balanc(e|ing) (inventory|stock) (levels )?(across|between)[^.]{0,60}(plants|sites|locations)
+  edgar_queries:
+  - '"excess inventory" "shortages" "at the same time"'
+- id: safety_stock_lead_time_review
+  name: Safety stock and lead times reviewed periodically
+  strength: very_high
+  modules:
+  - Parameter Optimization
+  persona: Director of Materials
+  angle: Saw {company} reviews safety stock and lead times by hand. Stockly keeps those parameters current from real supplier performance.
+  direct:
+  - safety stock[^.]{0,100}(lead[- ]times?|review|parameters?|levels)
+  - (review|maintain|update|adjust)[^.]{0,40}(lead[- ]times?)[^.]{0,60}(safety stock|min/?max|reorder)
+  - (min/?max|reorder point)s?[^.]{0,60}(review|maintain|update|adjust|set)
+  - \bsafety stocks?\b
+  indirect:
+  - (MRP|ERP) (parameters|settings|master data)[^.]{0,60}(review|maintain|accuracy|clean)
+  - lead[- ]time (accuracy|variability|changes)
+  - (manage|maintain|set|tune|optimi\w+) (system |MRP |planning )?parameters[^.]{0,80}(inventory|service level)
+  - \b(order policies|planning parameters)\b
+  - \bMRP (inputs|parameters)\b
+  edgar_queries:
+  - '"safety stock" "lead times" "review"'
+- id: supplier_delay_manual_investigation
+  name: Supplier delays require manual order-impact investigation
+  strength: very_high
+  modules:
+  - Shortage Alerts
+  - Order Impact Analysis
+  persona: Materials Manager
+  angle: Saw {company} chases late supplier orders and works out which jobs will slip. Stockly shows the order impact the moment a PO date moves.
+  direct:
+  - investigat\w+ supplier delays?
+  - supplier delays?[^.]{0,80}(impact|orders?|customer|production)
+  - past[- ]due (POs?|purchase orders?)[^.]{0,80}(impact|production|jobs?|customer)
+  indirect:
+  - chase\w* (past[- ]due|late|overdue)[^.]{0,60}(POs?|purchase orders?|suppliers?|vendors?)
+  - follow[- ]?up (with|on) (late|overdue|past[- ]due)[^.]{0,60}(suppliers?|vendors?|POs?|deliver)
+  - (communicate|tell|notify)[^.]{0,60}(production|planning)[^.]{0,60}(late|delay|slip)
+  - supplier[- ]related escalations
+  - escalations? involving[^.]{0,40}(lead times|shortages|disruptions)
+  - follow[- ]up[^.]{0,40}with suppliers
+  edgar_queries:
+  - '"supplier delays" "impact" "customer orders"'
+  - '"late deliveries from suppliers" "production schedule"'
+- id: pfep_kanban
+  name: PFEP or Kanban implementation
+  strength: very_high
+  modules:
+  - Replenishment
+  - Parameter Optimization
+  persona: Plant Manager
+  angle: Saw {company} is rolling out Kanban/PFEP. Stockly sizes the loops and bins from live demand so they do not go stale.
+  direct:
+  - \bPFEP\b
+  - plan for every part
+  - \bkanban\b[^.]{0,80}(implement|rollout|roll-out|deploy|design|replenish|min/?max|pull system)
+  - (implement|rollout|roll-out|deploy|design|lead|own)[^.]{0,60}\bkanban\b
+  indirect:
+  - point[- ]of[- ]use replenishment
+  - two[- ]bin (system|replenishment)
+  - pull (system|replenishment)[^.]{0,60}(material|inventory|supermarket)
+  - line[- ]?side (replenishment|supermarket)
+  edgar_queries:
+  - '"kanban" "implementation" "inventory"'
+  exclude:
+  - scrum|agile|sprint|jira|software|devops|engineering team
+- id: inventory_reduction_mandate
+  name: Inventory reduction mandate without service compromise
+  strength: very_high
+  modules:
+  - Inventory Optimization
+  - Dashboard
+  persona: CFO / VP Operations
+  angle: Saw {company} is targeting lower inventory without hurting delivery. Stockly cuts safety stock where it is not needed and protects the SKUs that are.
+  direct:
+  - (reduc|lower|cut|decreas)\w* (our |total |overall |on-hand )?inventor(y|ies)( levels)?[^.]{0,40}(by \d+|while|without|to \$)
+  - inventory reduction (target|goal|initiative|program)
+  - (reduc|lower)\w* (our )?inventory[^.]{0,20}\d+\s?%
+  indirect:
+  - improv\w+ inventory turns?
+  - free(ing)? up (working capital|cash)[^.]{0,60}inventory
+  - working capital[^.]{0,60}inventory
+  - (KPIs?|metrics)[^.]{0,80}inventory turns
+  edgar_queries:
+  - '"reduce inventory" "without" "customer service levels"'
+  - '"inventory reduction" "working capital" "on-time delivery"'
+- id: manual_daily_shortage_reports
+  name: Manual daily shortage reports
+  strength: high
+  modules:
+  - Dashboard
+  - Shortage Alerts
+  persona: Materials Manager
+  angle: Saw {company} runs a daily shortage list by hand. Stockly replaces that list with live shortage alerts.
+  direct:
+  - daily shortage (report|list)
+  - shortage (report|list)s?\b
+  indirect:
+  - hot list[^.]{0,60}(short|parts|material)
+  - (morning|daily) (meeting|report|list)[^.]{0,60}(short|late|past[- ]due|hot)
+  - short parts
+  - shortage (tracking|reviews?)
+  - part[- ]shortage reviews?
+  - clear[- ]to[- ]build (\(CTB\) )?(reports?|status)
+  - \bCTB reports?\b
+  edgar_queries: []
+- id: emergency_purchases_expediting
+  name: Emergency purchases / expediting
+  strength: high
+  modules:
+  - Replenishment
+  - Shortage Alerts
+  persona: Director of Procurement
+  angle: Saw {company} is hiring to expedite parts. Stockly spots the shortage days earlier so fewer buys turn into premium freight.
+  direct:
+  - premium freight
+  - emergency (purchase|buy|order)s?
+  - \b(hot|rush) (orders?|buys?|shipments?)\b
+  - \bexpedit(e|es|ing|er|ers)\b(?![^.]{0,60}\b(review|FDA|EMA|designation|approval|withdrawal)\b)
+  indirect:
+  - protect(ing)? (the )?(ship|delivery|customer) dates?[^.]{0,60}(supplier|material|parts)
+  - urgent (material|parts?) (needs|requests|requirements)
+  - (air freight|spot market)[^.]{0,100}(delays?|shortages?)
+  edgar_queries:
+  - '"expedited freight" "premium" "supplier delays" "production"'
+- id: confirmed_vs_requested_dates
+  name: Confirmed dates differ from requested dates
+  strength: high
+  modules:
+  - Order Impact Analysis
+  persona: Materials Manager
+  angle: Saw {company} reconciles supplier confirmations against need dates. Stockly does that comparison automatically and shows what it breaks.
+  direct:
+  - (confirmed|promise|promised|acknowledg\w+) dates?[^.]{0,80}(request|need|due|differ|mismatch)
+  - (supplier|vendor) (order )?(acknowledg\w+|confirmations?)
+  indirect:
+  - PO (date )?(changes|reschedul\w+|pushouts?|push[- ]outs?)
+  - manage (PO|purchase order) (due )?dates
+  edgar_queries: []
+- id: production_schedule_revisions
+  name: Frequent production schedule revisions
+  strength: high
+  modules:
+  - Order Impact Analysis
+  - Dashboard
+  persona: Plant Manager
+  angle: Saw {company} reworks the production schedule often. Stockly re-checks material coverage on every schedule change.
+  direct:
+  - (frequent|constant|ongoing|daily)\s+(changes|revisions|updates)[^.]{0,60}(schedule|demand|production)
+  - (production|build|master) schedule\s+(changes|revisions|volatility|instability)
+  - reschedul\w+ (production|jobs|work orders)
+  indirect:
+  - adjust(ing)? (the )?(master )?(production )?schedule[^.]{0,40}(demand|supply|material|changes)
+  - keep (the )?schedule current as[^.]{0,80}(changes|move)
+  - monitor and adjust production schedules
+  - track\w* (all )?(ongoing )?design changes[^.]{0,80}schedules?
+  edgar_queries: []
+- id: increasing_product_variety
+  name: Increasing product variety
+  strength: high
+  modules:
+  - Inventory Optimization
+  persona: VP Operations
+  angle: Saw {company} is adding SKUs and variants. Stockly keeps stocking levels sane as the part count grows.
+  direct:
+  - (increas|grow|expand)\w* (product|SKU|part)\s*(variety|proliferation|complexity|count|portfolio)
+  - SKU proliferation
+  - growing (number|range) of (SKUs|products|variants|configurations)
+  indirect:
+  - high[- ]mix[,]? (low[- ]volume|manufactur)
+  - configure[- ]to[- ]order
+  edgar_queries:
+  - '"SKU proliferation" "inventory"'
+- id: difficulty_hiring_planners
+  name: Difficulty hiring experienced planners
+  strength: medium_high
+  modules:
+  - Dashboard
+  persona: VP Supply Chain
+  angle: Saw {company} has several planner roles open. Stockly lets a smaller planning team cover more parts.
+  direct:
+  - difficult\w* (hiring|finding|recruiting)[^.]{0,60}(planners?|buyers?|supply chain)
+  indirect: []
+  pattern: planner_postings
+  edgar_queries:
+  - '"difficulty" "hiring" "supply chain" "planners"'
+- id: knowledge_concentration
+  name: Knowledge concentrated in a few employees
+  strength: medium_high
+  modules:
+  - Parameter Optimization
+  - Dashboard
+  persona: VP Operations
+  angle: Saw {company} leans on a few experienced people for planning knowledge. Stockly captures their rules so they are not a single point of failure.
+  direct:
+  - knowledge (is )?(concentrated|held)[^.]{0,40}(few|one|individuals)
+  - key[- ]person (risk|dependency)[^.]{0,60}(planning|supply|schedul)
+  - single point of failure[^.]{0,40}(planning|knowledge|schedul)
+  - rel(y|ies|ying) (heavily )?on (a few|one or two|key) (people|individuals|employees)[^.]{0,60}(planning|supply|schedul|knowledge)
+  indirect:
+  - (tracked|managed|run) (in|on|with) (manual )?(excel )?spreadsheets?[^.]{0,60}(planning|schedul|shortage|inventory)
+  - spreadsheet[- ]based (planning|scheduling|shortage|inventory)
+  edgar_queries: []
+- id: erp_modernization
+  name: ERP modernization
+  strength: conditional
+  modules:
+  - ERP Integration
+  persona: CIO / VP Operations
+  angle: Saw {company} is changing ERP. Stockly sits on top of the ERP you pick, so planning does not stall during the move.
+  direct:
+  - \b(ERP|S/?4 ?HANA|SAP|Oracle Fusion|NetSuite|Epicor|Infor|Dynamics 365)\b[^.]{0,60}\b(implementation|migration|migrating|upgrade|upgrading|rollout|roll-out|transformation|modernization)
+  - \b(implement\w*|migrat\w*|upgrad\w*|moderniz\w*)\b[^.]{0,40}\b(ERP|S/?4 ?HANA)\b
+  indirect:
+  - work with ERP project teams
+  - \bERP (project|rollout)s?\b
+  edgar_queries:
+  - '"ERP" "implementation" "inventory" "manufacturing"'
+- id: corporate_ai_initiative
+  name: Corporate AI initiative
+  strength: low
+  modules: []
+  persona: CIO / VP Operations
+  angle: Saw {company} is investing in AI. Supply planning is a place where it pays back fast.
+  direct:
+  - \b(AI|artificial intelligence|machine learning)\b[^.]{0,40}\b(initiative|strategy|transformation|roadmap)\b
+  indirect: []
+  edgar_queries: []
